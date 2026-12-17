@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankareshwaran D | Backend Developer</title>
+<meta name="description" content="Backend developer specializing in IoT, industrial automation, Python (FastAPI), MQTT and REST APIs.">
+<style>
+  :root{
+    --bg:#0b0f14; --surface:#121820; --surface2:#18212c; --border:#243040;
+    --text:#e6edf3; --muted:#8b9bb0; --accent:#3dd6a3; --accent2:#4aa8ff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1000px;margin:0 auto;padding:0 20px}
+  section{padding:80px 0}
+  h2.title{font-size:1.8rem;margin-bottom:8px}
+  .eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .sub{color:var(--muted);margin-bottom:36px;max-width:640px}
+
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.02em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;list-style:none}
+  .links a{color:var(--muted);font-size:.93rem;transition:color .2s}
+  .links a:hover{color:var(--text)}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:8px;font-size:.9rem;cursor:pointer}
+
+  /* Hero */
+  .hero{padding:110px 0 90px}
+  .hero .hi{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:14px}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;margin-bottom:14px}
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:30px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--border);transition:transform .15s,border-color .2s,background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#04120d;border-color:var(--accent)}
+  .btn.ghost:hover{border-color:var(--accent)}
+  .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+  .chip{font-size:.8rem;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start}
+  .about-grid p{color:#c5d0dc;margin-bottom:14px}
+  .stats{display:grid;gap:14px}
+  .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  .stat b{display:block;font-size:1.5rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.88rem}
+
+  /* Timeline */
+  .timeline{position:relative;padding-left:26px;border-left:2px solid var(--border);display:grid;gap:30px}
+  .job{position:relative}
+  .job::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+  .job h3{font-size:1.15rem}
+  .job .where{color:var(--accent2);font-size:.95rem}
+  .job .when{color:var(--muted);font-size:.85rem;font-family:ui-monospace,Menlo,Consolas,monospace;margin:2px 0 10px}
+  .job ul{padding-left:18px;color:#c5d0dc}
+  .job li{margin-bottom:6px}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .card h3{font-size:1.1rem;margin-bottom:4px}
+  .card .client{color:var(--accent2);font-size:.88rem;margin-bottom:12px}
+  .card p,.card li{color:#c5d0dc;font-size:.95rem}
+  .card ul{padding-left:18px}
+  .card li{margin-bottom:6px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:.75rem;padding:3px 10px;border-radius:6px;background:var(--surface2);color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  /* Skills */
+  .skill-block h3{font-size:1rem;color:var(--muted);font-weight:600;margin-bottom:12px}
+  .skill-block .tags{margin-top:0}
+  .skill-block .tag{font-size:.82rem;padding:5px 12px;color:var(--text)}
+
+  /* Education */
+  .edu{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  /* Contact */
+  .contact{text-align:center}
+  .contact .sub{margin-left:auto;margin-right:auto}
+  .contact .btns{justify-content:center}
+  footer{border-top:1px solid var(--border);padding:26px 0;text-align:center;color:var(--muted);font-size:.85rem}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:760px){
+    section{padding:56px 0}
+    .about-grid{grid-template-columns:1fr}
+    .menu-btn{display:block}
+    .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border)}
+    .links.open{display:flex}
+    .links li a{display:block;padding:14px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">sankar<span>.dev</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+      <ul class="links" id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <p class="hi">Hi, my name is</p>
+      <h1>Sankareshwaran D.<br><span class="grad">I build backends for IoT &amp; industry.</span></h1>
+      <p class="lead">Backend developer working with Python (FastAPI), MQTT and REST APIs. I connect industrial hardware to real-time monitoring systems that stay up when it matters.</p>
+      <div class="btns">
+        <a href="#projects" class="btn primary">View my work</a>
+        <a href="#contact" class="btn ghost">Get in touch</a>
+        <!-- Put your resume PDF in the same folder and name it resume.pdf -->
+        <a href="resume.pdf" class="btn ghost" download>Download resume</a>
+      </div>
+      <div class="meta">
+        <span class="chip">Backend Developer</span>
+        <span class="chip">IoT &amp; Industrial Automation</span>
+        <span class="chip">Tamil Nadu, India</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="title">A bit about me</h2>
+      <p class="sub">Results-driven backend developer focused on dependable, real-time systems.</p>
+      <div class="about-grid">
+        <div>
+          <p>I'm a backend developer with hands-on experience in IoT and network backend systems. I work mainly in Python (FastAPI) and build REST APIs that power real-time telemetry dashboards.</p>
+          <p>I've designed and deployed distributed MQTT messaging pipelines for industrial Fire Alarm Systems, and I've integrated PLCs, relay modules and test equipment with backend servers over TCP/IP, RS232 and Modbus TCP.</p>
+          <p>I like solving the messy part of the job: getting hardware, networks and software to work together on a live plant floor, and making sure they recover on their own when something drops.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>MQTT</b><span>Real-time pipelines for industrial fire alarms</span></div>
+          <div class="stat"><b>1,000+</b><span>Error descriptions in a fault-classification framework</span></div>
+          <div class="stat"><b>FastAPI</b><span>REST APIs powering live telemetry dashboards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="title">Where I've worked</h2>
+      <p class="sub">Hawfinch Control System, Hosur</p>
+      <div class="timeline">
+        <div class="job">
+          <h3>Backend Developer / IoT &amp; Automation</h3>
+          <div class="where">Hawfinch Control System</div>
+          <div class="when">11/2025 – Present</div>
+          <ul>
+            <li>Architected and deployed distributed, real-time MQTT messaging pipelines (broker and client) connecting IoT edge devices to central monitoring servers for low-latency industrial Fire Alarm System reporting.</li>
+            <li>Engineered resilient TCP/IP socket communication with Waveshare relay modules, with active heartbeat monitoring and automated connection/disconnection recovery to remove single-point downtime.</li>
+            <li>Unified heterogeneous MQTT alarm streams and TCP hardware telemetry into a single scalable data pipeline, validating end-to-end event delivery on the central monitoring dashboard.</li>
+            <li>Resolved production connectivity and hardware-to-server integration issues across live Ethernet and Wi-Fi plant networks, working with on-site teams during field deployments.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <h3>Python Developer &amp; Data Analyst</h3>
+          <div class="where">Hawfinch Control System</div>
+          <div class="when">08/2025 – 10/2025</div>
+          <ul>
+            <li>Designed and built scalable backend REST APIs using Python (FastAPI) and MySQL to power real-time industrial machine telemetry dashboards.</li>
+            <li>Developed automated data cleaning, transformation and analysis pipelines for operational datasets using Pandas and NumPy.</li>
+            <li>Built predictive performance models and visual analytics for laptop battery-life telemetry in Jupyter Notebook.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container reveal">
+      <p class="eyebrow">Projects</p>
+      <h2 class="title">Things I've built</h2>
+      <p class="sub">Industrial integration work, from the plant floor to the dashboard.</p>
+      <div class="grid">
+        <article class="card">
+          <h3>Traceability System</h3>
+          <div class="client">Avtec</div>
+          <p>Integrated PLC interfaces and ATEQ leak-testing equipment with backend servers over TCP/IP and RS232 to enable automated production traceability.</p>
+          <ul style="margin-top:10px">
+            <li>Structured Node.js / Express.js and MySQL logging architecture.</li>
+            <li>Fault-classification framework with 1,000+ error descriptions for rapid root-cause diagnosis.</li>
+          </ul>
+          <div class="tags"><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MySQL</span><span class="tag">TCP/IP</span><span class="tag">RS232</span><span class="tag">PLC</span></div>
+        </article>
+
+        <article class="card">
+          <h3>Fire Alarm System</h3>
+          <div class="client">Wendt India</div>
+          <p>IoT-based fire alarm monitoring integrating field devices, a Waveshare relay board and a server-connected application.</p>
+          <ul style="margin-top:10px">
+            <li>Configured device communication for the Wendt network and supported MQTT messaging between the IoT setup and the server application.</li>
+            <li>Tested alarm status updates and dashboard indication on the Security Room PC; supported input wiring validation and communication troubleshooting.</li>
+            <li>Worked with MQTT topics and Modbus TCP register/address mapping for alarm status handling.</li>
+          </ul>
+          <div class="tags"><span class="tag">MQTT</span><span class="tag">Modbus TCP</span><span class="tag">Waveshare</span><span class="tag">IoT</span></div>
+        </article>
+
+        <article class="card">
+          <h3>Industrial Telemetry APIs</h3>
+          <div class="client">Hawfinch Control System</div>
+          <p>Scalable REST APIs backed by MySQL that feed real-time machine telemetry dashboards, with Pandas and NumPy pipelines for cleaning and analysing operational data.</p>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">MySQL</span><span class="tag">Pandas</span><span class="tag">NumPy</span></div>
+        </article>
+
+        <article class="card">
+          <h3>Battery-Life Analytics</h3>
+          <div class="client">Data analysis project</div>
+          <p>Predictive performance models and visual analytics for laptop battery-life telemetry, built in Jupyter Notebook.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">Pandas</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="container reveal">
+      <p class="eyebrow">Highlights</p>
+      <h2 class="title">Key achievements</h2>
+      <p class="sub"></p>
+      <div class="grid">
+        <div class="card"><h3>IoT System Integration</h3><p>Architected pipelines connecting IoT devices, enabling low-latency reporting for industrial fire alarms.</p></div>
+        <div class="card"><h3>Scalable API Development</h3><p>Developed REST APIs for real-time telemetry, improving monitoring and performance analysis capabilities.</p></div>
+        <div class="card"><h3>Resilient Communication Design</h3><p>Engineered fault-tolerant communication with automated recovery, keeping critical services highly available.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container reveal">
+      <p class="eyebrow">Skills</p>
+      <h2 class="title">Tools &amp; technologies</h2>
+      <p class="sub"></p>
+      <div class="grid">
+        <div class="card skill-block">
+          <h3>Languages &amp; Frontend</h3>
+          <div class="tags"><span class="tag">Python</span><span class="tag">JavaScript (Node.js)</span><span class="tag">React</span><span class="tag">Figma</span></div>
+        </div>
+        <div class="card skill-block">
+          <h3>Backend, APIs &amp; Data</h3>
+          <div class="tags"><span class="tag">FastAPI</span><span class="tag">Flask</span><span class="tag">Express.js</span><span class="tag">REST API Design</span><span class="tag">MySQL</span><span class="tag">SQL Server</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter</span></div>
+        </div>
+        <div class="card skill-block">
+          <h3>Protocols &amp; Systems</h3>
+          <div class="tags"><span class="tag">MQTT</span><span class="tag">TCP/IP Sockets</span><span class="tag">Modbus TCP</span><span class="tag">RS232</span><span class="tag">Ethernet</span><span class="tag">Wi-Fi</span><span class="tag">Linux</span><span class="tag">Windows</span></div>
+        </div>
+        <div class="card skill-block">
+          <h3>Workflow &amp; Tooling</h3>
+          <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">Postman</span><span class="tag">Unit Testing</span><span class="tag">Claude</span><span class="tag">GitHub Copilot</span><span class="tag">Webex</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container reveal">
+      <p class="eyebrow">Education</p>
+      <h2 class="title">Where I studied</h2>
+      <p class="sub"></p>
+      <div class="card">
+        <div class="edu">
+          <div>
+            <h3>Bachelor of Engineering (B.E.), Computer Science and Engineering</h3>
+            <div class="client">Fatima Michael College of Engineering &amp; Technology, Madurai</div>
+            <p>CGPA: 7.5 / 10.0</p>
+          </div>
+          <div class="when" style="color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace">05/2025</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="title">Let's work together</h2>
+      <p class="sub">I'm open to backend, IoT and automation roles. Send me a message and I'll get back to you.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:sankarsankar1062004@gmail.com">Email me</a>
+        <a class="btn ghost" href="tel:+917708903175">+91 7708903175</a>
+        <a class="btn ghost" href="https://linkedin.com/in/sankareshwaran" target="_blank" rel="noopener">LinkedIn</a>
+        <!-- Replace YOUR-USERNAME with your GitHub username -->
+        <a class="btn ghost" href="https://github.com/Sankar9110421104036" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">&copy; <span id="year"></span> Sankareshwaran D. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('links');
+  btn.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
